@@ -86,7 +86,7 @@ public class CrateBlockEntity extends BaseContainerBlockEntity {
         if (!remove && !player.isSpectator()) openers.decrementOpeners(player, level, worldPosition, getBlockState());
     }
 
-    /** Hoppers ask this too, so nobody can sneak a shulker in that way. */
+   
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
         return stack.getItem().canFitInsideContainerItems();
@@ -97,7 +97,7 @@ public class CrateBlockEntity extends BaseContainerBlockEntity {
         return new CrateMenu(id, inventory, this);
     }
 
-    /** Vanilla's two row chest screen, except the slots listen to canPlaceItem. */
+    
     private static class CrateMenu extends ChestMenu {
         CrateMenu(int id, Inventory inventory, CrateBlockEntity crate) {
             super(MenuType.GENERIC_9x2, id, inventory, crate, 2);
