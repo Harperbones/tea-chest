@@ -31,7 +31,6 @@ public final class CrateClient implements BlockEntityRenderer<CrateBlockEntity> 
         EntityModelLayerRegistry.registerModelLayer(LAYER, CrateClient::shape);
         BlockEntityRenderers.register(CrateFeature.ENTITY, context -> new CrateClient(context.bakeLayer(LAYER)));
 
-        // the item is drawn by the same code, just always shut. made on first use since models don't exist yet here
         var held = new CrateClient[1];
         BuiltinItemRendererRegistry.INSTANCE.register(CrateFeature.ITEM, (stack, mode, pose, buffers, light, overlay) -> {
             if (held[0] == null) held[0] = new CrateClient(Minecraft.getInstance().getEntityModels().bakeLayer(LAYER));
@@ -72,7 +71,6 @@ public final class CrateClient implements BlockEntityRenderer<CrateBlockEntity> 
         pose.popPose();
     }
 
-    /** easeOutBack: runs a bit past 1 then comes back. */
     private static float springy(float t) {
         float u = t - 1;
         return 1 + 2.7f * u * u * u + 1.7f * u * u;
